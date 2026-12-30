@@ -1,0 +1,96 @@
+{
+  "name": "ZXKOL MCP Find & Describe Starter (n8n)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-1",
+      "name": "When clicking Execute Workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://zxkol.com/api/mcp",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json, text/event-stream"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"find\",\n    \"arguments\": {\n      \"platform\": \"xiaohongshu\",\n      \"query\": \"蒲公英 达人\",\n      \"limit\": 5\n    }\n  }\n}",
+        "options": {}
+      },
+      "id": "http-find-1",
+      "name": "ZXKOL MCP Find Endpoints (No Key Required)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://zxkol.com/api/mcp",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json, text/event-stream"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"describe\",\n    \"arguments\": {\n      \"endpoint_id\": \"xiaohongshu.pgy.creators.search\"\n    }\n  }\n}",
+        "options": {}
+      },
+      "id": "http-describe-1",
+      "name": "ZXKOL MCP Describe Endpoint Schema",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [780, 300]
+    }
+  ],
+  "connections": {
+    "When clicking Execute Workflow": {
+      "main": [
+        [
+          {
+            "node": "ZXKOL MCP Find Endpoints (No Key Required)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ZXKOL MCP Find Endpoints (No Key Required)": {
+      "main": [
+        [
+          {
+            "node": "ZXKOL MCP Describe Endpoint Schema",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -23,8 +23,10 @@
 .
 ├── README.md
 └── examples
+    ├── dify-coze-openapi.md
     ├── find-describe.sh
     ├── mcp.json
+    ├── n8n-workflow.json
     └── rest-api.sh
 ```
 
@@ -127,6 +129,11 @@ curl -sS "https://zxkol.com/api/v1/zxkol/douyin/users/get?id=${DOUYIN_USER_ID}&v
 ```
 
 官方文档还说明了统一的投影参数（例如 `view`）和 `Idempotency-Key` 请求头；可用选项与接口参数仍应以对应的 `describe` / OpenAPI 文档为准。
+
+## 3.5 低代码平台接入（n8n / Dify / 扣子 Coze）
+
+- **n8n 工作流模板**：可直接导入 `examples/n8n-workflow.json`，体验免密钥的 `find → describe` 发现流程，再按需扩展 `call` / `batch_call` 节点。
+- **Dify / 扣子（Coze）**：查看 `examples/dify-coze-openapi.md`，支持通过 Streamable HTTP MCP（`https://zxkol.com/api/mcp`）或直接导入 `https://zxkol.com/openapi.json` 创建自定义工具。
 
 ## 4. 安全提示
 
